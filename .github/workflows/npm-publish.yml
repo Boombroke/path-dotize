@@ -33,24 +33,48 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build
-
-      - name: Publish to npm via OIDC Trusted Publishing
+        
+      - name: Debug OIDC JWT claims & publish
         env:
           IS_PRERELEASE: ${{ github.event.release.prerelease == true }}
         run: |
-          TAG=$(node -e '
-            const fs = require("fs");
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const match = pkg.version.match(/^[0-9]+\.[0-9]+\.[0-9]+-([0-9A-Za-z-]+)/);
-            if (match) {
-              process.stdout.write(match[1].replace(/[0-9]+$/, "") || "rc");
-            } else if (process.env.IS_PRERELEASE === "true") {
-              process.stdout.write("rc");
-            }
-          ')
+          node -e '
+            (async () => {
+              const res = await fetch(`${process.env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org`, {
+                headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` }
+              });
+              const { value } = await res.json();
+              const payload = JSON.parse(Buffer.from(value.split(".")[1], "base64url").toString());
+              console.log("OIDC JWT claims:", JSON.stringify({
+                sub: payload.sub,
+                repository: payload.repository,
+                repository_owner: payload.repository_owner,
+                workflow_ref: payload.workflow_ref,
+                job_workflow_ref: payload.job_workflow_ref,
+                environment: payload.environment ?? null
+              }, null, 2));
+            })();
+          '
+          npm publish --tag rc --access public --loglevel verbose
 
-          if [ -n "$TAG" ]; then
-            npm publish --tag "$TAG" --access public
-          else
-            npm publish --access public
-          fi
+
+      # - name: Publish to npm via OIDC Trusted Publishing
+      #   env:
+      #     IS_PRERELEASE: ${{ github.event.release.prerelease == true }}
+      #   run: |
+      #     TAG=$(node -e '
+      #       const fs = require("fs");
+      #       const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+      #       const match = pkg.version.match(/^[0-9]+\.[0-9]+\.[0-9]+-([0-9A-Za-z-]+)/);
+      #       if (match) {
+      #         process.stdout.write(match[1].replace(/[0-9]+$/, "") || "rc");
+      #       } else if (process.env.IS_PRERELEASE === "true") {
+      #         process.stdout.write("rc");
+      #       }
+      #     ')
+
+      #     if [ -n "$TAG" ]; then
+      #       npm publish --tag "$TAG" --access public
+      #     else
+      #       npm publish --access public
+      #     fi
