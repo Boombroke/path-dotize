@@ -1,0 +1,46 @@
+name: README Badge CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Optional comma- or newline-separated list of target files (defaults to readme.(md|txt))'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  badge:
+    uses: webkrafters/.github/.github/workflows/reusable-badge.yml@master
+    with:
+      files: 
+    secrets:
+      BADGE_APP_PRIVATE_KEY: -----BEGIN RSA PRIVATE KEY-----
+MIIEogIBAAKCAQEA2bmbabRsfo2bK4X6IrN2q6X8M4KFdzWO1lj5W5lek7e25oqE
+comquB+xAQ04QeF0uo6SPDZ86QNJLr/BJiV/qZLQSx+6BjjW4Og4uzobhyD03bMH
+5eU5MD6R0ASMi/p9vsW2U3wVvhgZfQhHlH91R4epgiDqEtMDyk2uool5/KjRVrll
+kq2is8XCznDDxIdstj1EIJHUVm1nql8G10xJ2kRR2IKzFTnFwADzZClPaTBDhkIw
+GP74LDksJEDbCPWzFbBPfX2Yd0KUs2dxUTDTXeKXDuwFt/9B6vNmgNRdCmxrHUQp
+KqHvkFljDWuyr+zj5FUKYABz4eqypWBNGU7uQQIDAQABAoIBABQlfto/4fcu4sAb
+AFuUKCO3cvgQOIngmJRAfOhrL2tzSTcZc6qGjxfFBPOwNbew5UR6+1CbiSDllzC+
+eSCuwRqflWsSJzw6p7V9f3xhotj05XubPJybApjyfTsWpKuyNM8Bi/67IWbq43bk
+nH0C80b4aGi8Y3R09qmSWRm8p19H0wtmYNG/Ga0izCtgRMx1wozqIAGn4phPV6qn
+1x8akHvF7OSnz1umd3wt4mOTyZAtcxxNGuYfOW12CES2UBm56KGV4HEFiKNcwS1o
+N9DFGYacYOKT+2uv6NXdhajzod0NMOjQLALAgqMZWSVR6fxFOh6blSYL7KHS4RCi
+mYYKZnECgYEA8uxXKnxZ5sMe34Y5zt80Cxn7Dlkv4p0k0f5WCR+lve8X+MO/lxUf
+j4feQHjTm6xp3gikW2E2IO3b/SF088vGVnVzLbPXOGkFvMS9BjljStjohjC/B90g
+IHks0FZyBuohRebQYwmGdaLiwPy6czbHtx8x5ILDDOfkJSscgcDjbhkCgYEA5XIE
+a7Esd53DvTqU+3i8lxl4aAtqgNK1vfn772CYn2Lt7TgmiOe9zFwmbpi2nEHK7tNK
+5FEyo5t4VBjBVh/l8jFMZuhqM7wSShr+1pJogwMY1yxB3ebjioawQ7i1fGWAibcI
+11h12hZ/I7hl4cfYbDx1fLyH72dh0JZyWa/ptmkCgYADijQe917sAO3jPfZ7sD72
+5nMFG4GaIMYXlUg1q9NjeCd2RYv2LKWgFs/DSr9ypkmIpcGXX0xFoJGzF5i3sMF8
+IwwBn3xEYytlO8yxWYa74XtJ8U3nVG6SapGfm5LfzOudNCbXOp1N+4ioXUZuRV8V
+qQu2E72542ssq3sn3OKziQKBgH4sN+Acuu5AVG5Ps7OhzlttBzh35qZWuNhyiqc1
+QFiNp3cGpLIudcHWfs/crLa6u2SfzpRFToqHqSDdyBubSPDpSTFh51zxtEEKHU9T
+jaNV5agVz1a+bCw2KuHixfJVQtz4SSVaoNw/+MRk16nUIuBKUvU4G6x79l8lDFbj
+lKrZAoGABLpELXpx3bJww4reFO1famLhjxsJk4snjZf/+sSvuCXSOkZjF7E+tK1w
+tDvVJwSIj/Ue+XvAOa5rqdKmlvzdQPtWynFebkRdHeQ5Jx0KUqhSDLF0BpM22jl7
+qWdOfmCF/Gs1QZ6pwAmY8P3WsLVygBnv3w3HNHMVIKGTyhUbXyQ=
+-----END RSA PRIVATE KEY-----
