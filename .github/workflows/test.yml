@@ -10,6 +10,8 @@ on:
 jobs:
   test:
     uses: webkrafters/.github/.github/workflows/reusable-test.yml@master
+    with:
+      coveralls: true
     secrets:
       BADGE_APP_PRIVATE_KEY: ${{ secrets.BADGE_APP_PRIVATE_KEY }}
 
@@ -24,4 +26,3 @@ jobs:
             echo "Test CI failed (${{ needs.test.result }})"
             exit 1
           fi
-
