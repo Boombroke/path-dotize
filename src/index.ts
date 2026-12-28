@@ -167,7 +167,7 @@ function isIntegerKey( str : string ) : boolean {
 	}
 	if( len - i === 1 ) {
 		const c = str.charCodeAt( i );
-		return c >= 48 && c <= 57;
+		return c >= ( i === 1 ? 49 : 48 ) && c <= 57;
 	}
 	const first = str.charCodeAt( i );
 	if( first < 49 || first > 57 ) { return false }
@@ -175,7 +175,7 @@ function isIntegerKey( str : string ) : boolean {
 		const c = str.charCodeAt( i );
 		if( c < 48 || c > 57 ) { return false }
 	}
-	return true;
+	return Number.isSafeInteger( +str );
 }
 
 function isBracketedString( str : string ) : boolean {

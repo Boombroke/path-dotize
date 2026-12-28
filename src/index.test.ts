@@ -277,6 +277,35 @@ describe( 'dotizeWithTokens(...)', () => {
 				tokens: [ 'a', 7, -2, 'b' ]
 			} );
 		} );
+		test( 'keeps unsafe integers and -0 as strings to preserve precision and lossless round-trip', () => {
+			const maxSafe = `${ Number.MAX_SAFE_INTEGER }`;
+			const minSafe = `${ Number.MIN_SAFE_INTEGER }`;
+			expect( dotizeWithTokens( `a.${ maxSafe }.${ minSafe }.b`, { numericTokens: true } ) ).toStrictEqual( {
+				value: `a.${ maxSafe }.${ minSafe }.b`,
+				tokens: [ 'a', Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER, 'b' ]
+			} );
+
+			const unsafeDot = dotizeWithTokens( 'a.9007199254740993.b', { numericTokens: true } );
+			expect( unsafeDot ).toStrictEqual( {
+				value: 'a.9007199254740993.b',
+				tokens: [ 'a', '9007199254740993', 'b' ]
+			} );
+			expect( dotize( unsafeDot.tokens ) ).toBe( unsafeDot.value );
+
+			const unsafeBracket = dotizeWithTokens( 'a[9007199254740993].b', { numericTokens: true } );
+			expect( unsafeBracket ).toStrictEqual( {
+				value: 'a.[9007199254740993].b',
+				tokens: [ 'a', '[9007199254740993]', 'b' ]
+			} );
+			expect( dotize( unsafeBracket.tokens ) ).toBe( unsafeBracket.value );
+
+			const negZero = dotizeWithTokens( 'a[-0].b', { numericTokens: true } );
+			expect( negZero ).toStrictEqual( {
+				value: 'a.[-0].b',
+				tokens: [ 'a', '[-0]', 'b' ]
+			} );
+			expect( dotize( negZero.tokens ) ).toBe( negZero.value );
+		} );
 	} );
 } );
 
