@@ -43,6 +43,9 @@ jobs:
           IS_PRERELEASE: ${{ github.event.release.prerelease == true }}
           NPM_CONFIG_PROVENANCE: 'true'
         run: |
+          echo "npm version: $(npm --version)"
+          echo "OIDC URL set: $([ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] && echo YES || echo NO)"
+
           TAG=$(node -e '
             const fs = require("fs");
             const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
@@ -57,8 +60,8 @@ jobs:
 
           if [ -n "$TAG" ]; then
             echo "Publishing prerelease with --tag $TAG"
-            npm publish --tag "$TAG" --access public --provenance
+            npm publish --tag "$TAG" --access public --provenance --loglevel verbose
           else
             echo "Publishing standard release (latest)"
-            npm publish --access public --provenance
+            npm publish --access public --provenance --loglevel verbose
           fi
